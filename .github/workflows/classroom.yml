@@ -1,0 +1,157 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH09EX33 Test
+      id: ch09ex33-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX33 Test
+        setup-command: javac CH09EX33.java
+        command: java CH09EX33
+        input: ''
+        expected-output: Boston
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH09EX35 Test
+      id: ch09ex35-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX35 Test
+        setup-command: javac CH09EX35.java
+        command: java CH09EX35
+        input: ''
+        expected-output: |-
+          MD
+          MA
+          ME
+          MI
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH09EX36 Test
+      id: ch09ex36-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX36 Test
+        setup-command: javac CH09EX36.java
+        command: java CH09EX36
+        input: ''
+        expected-output: |-
+          Detroit
+          Newark
+          Boston
+          Seattle
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX37 Test
+      id: ch09ex37-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX37 Test
+        setup-command: javac CH09EX37.java
+        command: java CH09EX37
+        input: ''
+        expected-output: |-
+          MD
+          NY
+          NJ
+          MA
+          ME
+          CA
+          MI
+          OR
+          Detroit
+          Newark
+          Boston
+          Seattle
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX38 Test
+      id: ch09ex38-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX38 Test
+        setup-command: javac CH09EX38.java
+        command: java CH09EX38
+        input: ''
+        expected-output: The sum is 108
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX39 Test
+      id: ch09ex39-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX39 Test
+        setup-command: javac CH09EX39.java
+        command: java CH09EX39
+        input: ''
+        expected-output: "# of 8s in a: 3"
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX40 Test
+      id: ch09ex40-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX40 Test
+        setup-command: javac CH09EX40.java
+        command: java CH09EX40
+        input: ''
+        expected-output: "# of 6s in the 2nd row: 2"
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX41 Test
+      id: ch09ex41-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX41 Test
+        setup-command: javac CH09EX41.java
+        command: java CH09EX41
+        input: ''
+        expected-output: sum is 20
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: CH09EX34 Test
+      id: ch09ex34-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH09EX34 Test
+        setup-command: javac CH09EX34.java
+        command: java CH09EX34
+        input: ''
+        expected-output: CA
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH09EX33-TEST_RESULTS: "${{steps.ch09ex33-test.outputs.result}}"
+        CH09EX35-TEST_RESULTS: "${{steps.ch09ex35-test.outputs.result}}"
+        CH09EX36-TEST_RESULTS: "${{steps.ch09ex36-test.outputs.result}}"
+        CH09EX37-TEST_RESULTS: "${{steps.ch09ex37-test.outputs.result}}"
+        CH09EX38-TEST_RESULTS: "${{steps.ch09ex38-test.outputs.result}}"
+        CH09EX39-TEST_RESULTS: "${{steps.ch09ex39-test.outputs.result}}"
+        CH09EX40-TEST_RESULTS: "${{steps.ch09ex40-test.outputs.result}}"
+        CH09EX41-TEST_RESULTS: "${{steps.ch09ex41-test.outputs.result}}"
+        CH09EX34-TEST_RESULTS: "${{steps.ch09ex34-test.outputs.result}}"
+      with:
+        runners: ch09ex33-test,ch09ex35-test,ch09ex36-test,ch09ex37-test,ch09ex38-test,ch09ex39-test,ch09ex40-test,ch09ex41-test,ch09ex34-test
